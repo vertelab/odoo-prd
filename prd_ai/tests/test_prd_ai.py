@@ -19,6 +19,8 @@ class TestPRDContext(common.TransactionCase):
             'name': 'PRD Författare',
             'login': 'prd_author_%s' % cls.env['res.users'].search_count([]),
             'password': 'test-pass',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
         cls.prd = cls.env['prd.document'].create({
             'name': 'Test-PRD',
